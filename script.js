@@ -209,3 +209,25 @@
 
 //     document.getElementById("box").style.backgroundColor = color;
 // }
+// try 
+// {
+// } catch (error) {
+// }
+
+// function myFun() {
+//     console.log("Hello");
+// }
+//setTimeout(myFun, 2000);
+// setInterval(myFun, 2000)
+const fetchAPI = async () => {
+    try {
+        let response = await fetch("https://dog.ceo/api/breeds/image/random"); 
+        let data = await response.json();
+        imageHTML = data.message;
+    } catch (error) {
+        console.log(error);
+    }
+    let image = document.getElementById("image");
+    image.src = imageHTML;
+}
+fetchAPI();
